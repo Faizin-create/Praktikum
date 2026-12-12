@@ -22,6 +22,8 @@ if (!$result) {
         <h2>
             Daftar Mahasiswa
         </h2>
+        <?php if (isset($_GET['status'])) echo "<p> Data berhasil disimpan</p>";
+        ?>
         <table>
             <tr>
                 <th>No</th>
@@ -43,6 +45,9 @@ if (!$result) {
             }
             ?>
         </table>
+        <p>
+            <a href="form_tambah.php">Tambah data</a>
+        </p>
         <p>total: <?php echo mysqli_num_rows($result); ?> mahasiswa</p>
     </body>
 </html>

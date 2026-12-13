@@ -1,6 +1,6 @@
 <?php
 include "koneksi.php"; 
-$query = "SELECT * FROM mahasiswa ORDER BY nim ASC";
+$query = "SELECT * FROM mahasiswa ORDER BY id DESC";
 $result = mysqli_query($koneksi, $query);
 
 if (!$result) {
@@ -31,6 +31,8 @@ if (!$result) {
                 <th>Nama</th>
                 <th>Jurusan</th>
                 <th>Angkatan</th>
+                <th>Email</th>
+                <th>Tanggal Lahir</th>
             </tr>
             <?php
             $no = 1;
@@ -41,6 +43,8 @@ if (!$result) {
                 echo "<td>" . htmlspecialchars($row["nama"]) . "</td>";
                 echo "<td>" . htmlspecialchars($row["jurusan"]) . "</td>";
                 echo "<td>" . $row["angkatan"] . "</td>";
+                echo "<td>" . htmlspecialchars($row["email"] ?? "-") . "</td>";
+                echo "<td>" . htmlspecialchars($row["tanggal_lahir"] ?? "-") . "</td>";
                 echo "</tr>";
             }
             ?>

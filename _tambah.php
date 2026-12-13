@@ -1,33 +1,41 @@
 <?php
-include 'koneksi.php';
+include "koneksi.php";
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: tampil.php");
+    header("Location: form_tambah.php");
     exit;
 }
-$nim = trim($_POST['nim']);
-$nama = trim($_POST['nama']);
-$jurusan = trim($_POST['jurusan']);
-$angkatan = (int)$_POST['angkatan'];
 
-if ($nim === "" || $nama === "" || $jurusan === "" || $angkatan === 0) {
-    die("Semua kolom wajib diisi. <a href=\"form_tambah.php\">Kembali</a>");
+$nim           = trim($_POST["nim"]);
+$nama          = trim($_POST["nama"]);
+$email         = trim($_POST["email"]);
+$tanggal_lahir = trim($_POST["tanggal_lahir"]);
+$jurusan       = trim($_POST["jurusan"]);
+$angkatan      = (int) $_POST["angkatan"];
+
+if ($nim === "" || $nama === "" || $email === "" || $tanggal_lahir === "" || $jurusan === "" || $angkatan === 0) {
+    die("Semua kolom wajib diisi. <a href='form_tambah.php'>Kembali</a>");
 }
-$sql = "INSERT INTO mahasiswa (nim, nama, jurusan, angkatan) VALUES (?, ?, ?, ?)";
+
+if (!ctype_digit($nim)) {
+    die("NIM hanya boleh berisi angka. <a href='form_tambah.php'>Kembali</a>");
+}
+
+$sql  = "INSERT INTO mahasiswa (nim, nama, jurusan, angkatan, email, tanggal_lahir)
+         VALUES (?, ?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($koneksi, $sql);
-mysqli_stmt_bind_param($stmt, "sssi", $nim, $nama, $jurusan, $angkatan);
+mysqli_stmt_bind_param($stmt, "sssiss", $nim, $nama, $jurusan, $angkatan, $email, $tanggal_lahir);
 
 try {
     mysqli_stmt_execute($stmt);
     header("Location: tampil.php?status=sukses");
     exit;
-}
-catch (mysqli_sql_exception $e) {
-    if ($e->getCode() === 1062) {
+} catch (mysqli_sql_exception $e) {
+    if ($e->getCode() == 1062) {
         echo "NIM sudah terdaftar.";
+    } else {
+        echo "Gagal menyimpan data.";
     }
-    else {
-        echo "Gagal menyimpan data: ";
-    }
-    echo "<a href=\"form_tambah.php\">Kembali</a>";
-    }
-    ?>
+    echo " <a href='form_tambah.php'>Kembali</a>";
+}
+?>

@@ -10,6 +10,8 @@
         <form action="_tambah.php" method="POST">
             <p>NIM : <input type="text" name="nim" maxlength="10" required></p>
             <p>Nama : <input type="text" name="nama" maxlength="50" required></p>
+            <p>Email : <input type="email" name="email" maxlength="50" required></p>
+            <p>Tanggal Lahir : <input type="date" name="tanggal_lahir" required></p>
             <p>
                 Jurusan :
                 <select name="jurusan" required>
